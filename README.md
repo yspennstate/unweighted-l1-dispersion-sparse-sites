@@ -3,6 +3,8 @@
 Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
 Engineering, The Hebrew University of Jerusalem.
 
+Zenodo: https://doi.org/10.5281/zenodo.24757549
+
 Given sites a_1, ..., a_r in R^d, maximin dispersion over the unit l1-ball asks for the largest value of
 min_s |x - a_s|_2^2 over |x|_1 <= 1. Li, Xia and Xu (arXiv:2611.22578) proved strong NP-completeness of the weighted
 problem and asked whether strong NP-hardness persists without weights. A reduction from Exact Cover by 3-Sets with
