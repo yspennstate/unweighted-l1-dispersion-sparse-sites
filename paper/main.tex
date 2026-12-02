@@ -1,0 +1,319 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+
+\begin{document}
+
+\title[Unweighted dispersion on the $\ell_1$-ball]{Unweighted maximin dispersion over the unit $\ell_1$-ball:
+sparse integer sites and no FPTAS}
+\author{Yitzchak Shmalo}
+\date{December 2026}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\subjclass[2020]{68Q25, 90C26, 90C60}
+\keywords{maximin dispersion, $\ell_1$-ball, strong NP-completeness, 3-SAT, inapproximability}
+
+\begin{abstract}
+Given points $a_1,\dots,a_r$ in $\R^d$, maximin dispersion over the unit $\ell_1$-ball asks for the largest value of
+$\min_s\|x-a_s\|_2^2$ over $\|x\|_1\le1$. Li, Xia and Xu proved that the decision version is strongly NP-complete when
+each squared distance carries a positive rational weight, and asked whether strong NP-hardness persists without weights.
+A reduction from Exact Cover by 3-Sets with rational sites, posted in November 2026, shows that it does. We give a different reduction, from 3-SAT, in which the sites
+are integer vectors with at most four nonzero coordinates and the dimension exceeds the number of variables by three. The
+reduction has a gap of order $1/n^2$ against a threshold of order $n^2$, so the maximization has no fully polynomial
+approximation scheme unless P = NP. We also note that the decision problem has rational certificates.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a compact set $P\subseteq\R^d$ and sites $\mathcal A=\{a_1,\dots,a_r\}\subseteq\R^d$, the maximin dispersion problem
+asks for
+\[
+  \Phi^*(P,\mathcal A)=\max_{x\in P}\ \min_{1\le s\le r}\|x-a_s\|_2^2 ,
+\]
+the squared radius of the largest Euclidean ball centred in $P$ whose interior contains no site. Let $B_1^d=\{x\in\R^d:
+\|x\|_1\le1\}$. Li, Xia and Xu \cite{LXX} consider the weighted version $\max_{x\in B_1^d}\min_s\omega_s\|x-a_s\|_2^2$
+with positive rational weights $\omega_s$ and rational sites, and prove that deciding whether
+its value is at least a given rational threshold is strongly NP-complete \cite[Theorem~1.1]{LXX}. They also prove strong
+NP-completeness for unweighted dispersion over full-dimensional integer simplices whose sites are the vertices
+\cite[Theorem~1.2]{LXX}, and they state as open whether strong NP-hardness persists for the unweighted unit $\ell_1$-ball
+\cite[Section~6]{LXX}. That question was answered in November 2026 by a reduction from Exact Cover by 3-Sets posted
+in a public research log \cite{TRI}: it keeps the sites of \cite{LXX}, adds four coordinates, and replaces the weights by
+signed copies of rational vectors, obtained from sums of four squares, whose squared lengths equalise the thresholds;
+its sites are rational. With equal weights, NP-hardness is known over the box, including the unit $\ell_\infty$-ball,
+by Haines, Loeppky, Tseng and Wang~\cite{HLTW}, and over the unit $\ell_2$-ball by Wang and Xia~\cite{WX} (see
+\cite[Section~1]{LXX}); the unit $\ell_1$-ball is the remaining one of the three standard norm balls.
+
+Throughout, \emph{unweighted} means that every weight equals $1$. The input is a dimension $d$, sites $a_1,\dots,a_r\in
+\Z^d$ and a rational threshold $\tau$, all encoded in binary, and the question is whether $\Phi^*(B_1^d,\mathcal A)\ge\tau$.
+
+\begin{theorem}\label{thm:main}
+Unweighted maximin dispersion over the unit $\ell_1$-ball is strongly NP-complete, already for integer sites
+with at most four nonzero coordinates. From a 3-CNF formula on $n\ge3$ variables with $m$ clauses, each clause on three
+distinct variables, the reduction produces $d=n+3$, at most $24(1+2n+m)$ sites with coordinates in $\{-n-1,\dots,n+1\}$,
+and $\tau=3n^2+1/n$. The points of $B_1^d$ at which the value $\tau$ is attained correspond bijectively to the satisfying
+assignments.
+\end{theorem}
+
+\begin{proposition}\label{prop:gap}
+In the construction of Theorem~\ref{thm:main}, if the formula is unsatisfiable then $\Phi^*<\tau-1/(32n^2)$.
+\end{proposition}
+
+\begin{corollary}\label{cor:fptas}
+Unless P = NP, there is no fully polynomial-time approximation scheme for $\Phi^*(B_1^d,\mathcal A)$ on integer sites.
+\end{corollary}
+
+The reduction in \cite{LXX} is from Exact Cover by 3-Sets; the site groups there have different thresholds, and
+weights reciprocal to those thresholds bring them all to one common threshold. In \cite{TRI} and here the weights are
+replaced by extra coordinates: each site is replicated with a vector in the extra coordinates whose squared length makes
+up the difference between its threshold and the common one, and the replicas are arranged so that moving into the extra
+coordinates never helps (Lemma~\ref{lem:lift}). Starting from 3-SAT rather than from the construction of \cite{LXX}
+makes the gaps between the base thresholds and the common one the integers $3n^2$, $2n^2+2$ and $4$, each a sum of
+three squares with an explicit representation, so three extra coordinates with integer entries suffice, and the
+replicas of a site are the orbit of one integer vector under cyclic shifts and sign changes. What the present construction adds
+to \cite{TRI} is threefold: sites that are integer vectors with at most four nonzero coordinates, the gap of Proposition~\ref{prop:gap} with its consequence,
+Corollary~\ref{cor:fptas}, and the rational certificate in the proof of Theorem~\ref{thm:main}.
+
+\section{Encoding an assignment in \texorpdfstring{$\R^n$}{Rn}}
+
+We reduce from 3-SAT \cite[Problem LO2]{GJ}, which contains no numbers and is therefore strongly NP-complete. We may
+assume that every clause has three literals on three distinct variables and that $n\ge3$. Indeed, if the input contains an
+empty clause, output a fixed unsatisfiable instance; otherwise delete every clause that contains a complementary pair
+of literals, and delete repeated literals inside each clause. Replace a clause $(\ell)$ by the four clauses $(\ell\vee y\vee z)$, $(\ell\vee y\vee\bar
+z)$, $(\ell\vee\bar y\vee z)$, $(\ell\vee\bar y\vee\bar z)$, and a clause $(\ell_1\vee\ell_2)$ by $(\ell_1\vee\ell_2\vee
+y)$, $(\ell_1\vee\ell_2\vee\bar y)$, with fresh variables $y,z$ for each replaced clause, and add unused variables if
+$n<3$. Satisfiability is preserved and the size grows by at most a constant factor.
+
+Write an assignment as $\sigma\in\{\pm1\}^n$, with $\sigma_i=1$ meaning that the $i$th variable is true. To a clause
+$C$ on the variables $i,j,k$ attach the vector $c^C\in\{-1,0,1\}^n$ supported on $\{i,j,k\}$ with $c^C_i=-1$ if the
+literal on $i$ is positive and $c^C_i=1$ if it is negative. Then $\sigma$ falsifies $C$ exactly when $\sigma$ agrees with
+$c^C$ on $\{i,j,k\}$.
+
+For $x\in\R^n$ write $A=\|x\|_2^2$ and $M=\|x\|_\infty$. If $\|x\|_1\le1$ then $A\le M\|x\|_1\le M$.
+
+\begin{lemma}\label{lem:base}
+Let $n\ge2$ and $x\in\R^n$ with $\|x\|_1\le1$. Suppose that
+\begin{align}
+  \|x\|_2^2&\ge 1/n, \label{eq:origin}\\
+  \|x-\eta ne_i\|_2^2&\ge n^2-2+1/n\qquad(1\le i\le n,\ \eta=\pm1). \label{eq:coord}
+\end{align}
+Then $x=\sigma/n$ for some $\sigma\in\{\pm1\}^n$. Conversely, every $\sigma/n$ satisfies \eqref{eq:origin} and
+\eqref{eq:coord}.
+\end{lemma}
+
+\begin{proof}
+Expanding, \eqref{eq:coord} reads $-2\eta nx_i\ge -2+1/n-A$. Taking $\eta$ equal to the sign of $x_i$ gives
+$2n|x_i|\le A+2-1/n$. At an index where $|x_i|=M$ this gives $2nM\le M+2-1/n$, that is, $M\le1/n$. Then $A\le nM^2\le
+1/n$, and \eqref{eq:origin} forces $A=1/n$ and $|x_i|=1/n$ for every $i$. Conversely, for $x=\sigma/n$ we have $A=1/n$
+and $\|x-\eta ne_i\|_2^2=1/n-2\eta\sigma_i+n^2\ge n^2-2+1/n$.
+\end{proof}
+
+\begin{lemma}\label{lem:clause}
+Let $\sigma\in\{\pm1\}^n$ and let $C$ be a clause. If $\sigma$ differs from $c^C$ in $j$ of the three variables of
+$C$, then $\|\sigma/n-nc^C\|_2^2=3n^2+1/n-6+4j$. In particular
+\begin{equation}\label{eq:clause}
+  \|\sigma/n-nc^C\|_2^2\ge 3n^2-4+1/n
+\end{equation}
+holds if and only if $\sigma$ satisfies $C$.
+\end{lemma}
+
+\begin{proof}
+$\langle\sigma,c^C\rangle=3-2j$, so $\|\sigma/n-nc^C\|_2^2=1/n-2(3-2j)+3n^2$. The inequality holds exactly when
+$j\ge1$.
+\end{proof}
+
+\section{One threshold for all sites}
+
+For $h\in\R^3$ let $H(h)$ be the set of vectors obtained from $h$ by a cyclic permutation of the coordinates followed by
+changes of sign of any of the coordinates; $|H(h)|\le24$. Put
+\[
+  h_{\mathrm o}=(n,n,n),\qquad h_{\mathrm v}=(n+1,n-1,0),\qquad h_{\mathrm c}=(2,0,0),
+\]
+with $\|h_{\mathrm o}\|^2=3n^2$, $\|h_{\mathrm v}\|^2=2n^2+2$ and $\|h_{\mathrm c}\|^2=4$, and let $\tau=3n^2+1/n$. In
+$\R^{n+3}=\R^n\times\R^3$ take the sites
+\[
+  (0,h')\ (h'\in H(h_{\mathrm o})),\qquad (\eta ne_i,h')\ (h'\in H(h_{\mathrm v})),\qquad (nc^C,h')\
+  (h'\in H(h_{\mathrm c})),
+\]
+for all $i$, $\eta=\pm1$ and all clauses $C$. For each base site $b$ in \eqref{eq:origin}, \eqref{eq:coord},
+\eqref{eq:clause}, with base threshold $\theta_b$ and attached vector $h_b$, we have $\theta_b+\|h_b\|^2=\tau$.
+
+\begin{lemma}\label{lem:lift}
+Let $h\in\R^3$ with $\max_k|h_k|\ge1$ and let $w\in\R^3$ with $\|w\|_1\le1$. Some $h'\in H(h)$ satisfies
+$\|w-h'\|_2^2\le\|h\|_2^2-\|w\|_2^2$.
+\end{lemma}
+
+\begin{proof}
+Choose $k$ with $|w_k|=\|w\|_\infty$ and $l$ with $|h_l|=\max|h|$. A cyclic permutation moves position $l$ to position
+$k$; then choose the signs so that every product $h'_pw_p$ is nonnegative. Hence $\langle w,h'\rangle\ge|h_l||w_k|\ge
+\|w\|_\infty\ge\|w\|_\infty\|w\|_1\ge\|w\|_2^2$, and $\|w-h'\|_2^2=\|w\|_2^2-2\langle w,h'\rangle+\|h\|_2^2\le\|h\|_2^2
+-\|w\|_2^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $(x,w)\in B_1^{n+3}$ have squared distance at least $\tau$ from every site. For a base site $b$ take $h'\in H(h_b)$ as in
+Lemma~\ref{lem:lift}; then
+\[
+  \|x-b\|_2^2\ge\tau-\|w-h'\|_2^2\ge\tau-\|h_b\|_2^2+\|w\|_2^2\ge\theta_b .
+\]
+Since $\|x\|_1\le1$, Lemma~\ref{lem:base} gives $x=\sigma/n$, so $\|x\|_1=1$ and therefore $w=0$, and
+Lemma~\ref{lem:clause} shows that $\sigma$ satisfies every clause. Conversely, if $\sigma$ satisfies the formula, then
+for $(\sigma/n,0)$ and a site $(b,h')$ the squared distance is $\|\sigma/n-b\|_2^2+\|h_b\|_2^2\ge\theta_b+\|h_b\|^2=\tau$
+by Lemmas~\ref{lem:base} and~\ref{lem:clause}. As $B_1^{n+3}$ is compact, $\Phi^*\ge\tau$ if and only if the formula is
+satisfiable, and the points attaining $\tau$ are exactly the $(\sigma/n,0)$ with $\sigma$ satisfying. At such a point
+the squared distance to a site $(0,h')$, $h'\in H(h_{\mathrm o})$, is $1/n+3n^2=\tau$, so $\Phi^*=\tau$ on every
+satisfiable formula.
+
+A site $(nc^C,h')$ has at most four nonzero coordinates and the other sites at most three; all coordinates lie in
+$\{-n-1,\dots,n+1\}$; there are at most $24(1+2n+m)$ sites; and $\tau=(3n^3+1)/n$. Every number in the instance is bounded
+by a polynomial in $n+m$, so the problem is strongly NP-hard.
+
+Membership in NP also follows from \cite[Theorem~4.3]{LXX}, since the unweighted problem is the case of unit weights;
+we give the short argument because it produces a rational certificate. It is the Voronoi argument of
+\cite[Section~5]{LXX}, which treats simplices. Let $x^*$ be a maximizer, choose a closed orthant containing it and a site $a_s$ nearest to it,
+and let $Q$ be the set of points $x$ of $B_1^d$ in that orthant with $2\langle a_t-a_s,x\rangle\le\|a_t\|^2-\|a_s\|^2$
+for every $t$. Then $Q$ is a polytope given by rational inequalities of polynomial size, $x^*\in Q$, and on $Q$ the
+objective equals the convex function $\|x-a_s\|_2^2$. Its maximum over $Q$ is attained at a vertex $v$, which therefore
+attains $\Phi^*$. By Cramer's rule $v$ has polynomial encoding length, and $\min_t\|v-a_t\|_2^2\ge\tau$ is checked in
+polynomial time.
+\end{proof}
+
+\section{The gap}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gap}]
+Let $\varepsilon=1/(32n^2)$ and suppose $(x,w)\in B_1^{n+3}$ has squared distance at least $\tau-\varepsilon$ from every
+site. The argument of the previous proof gives $\|x-b\|_2^2\ge\theta_b-\varepsilon$ for every base site $b$, with
+$\|x\|_1\le1$. Then $A\ge1/n-\varepsilon$, and as in Lemma~\ref{lem:base}, $(2n-1)M\le2-1/n+\varepsilon$, so
+$M\le U:=1/n+u$ with $u=\varepsilon/(2n-1)\le\varepsilon$. Hence
+\[
+  \sum_{i=1}^n(U^2-x_i^2)=nU^2-A\le 2u+nu^2+\varepsilon\le4\varepsilon,
+\]
+using $n\varepsilon<1$. Each term is nonnegative, so $U-|x_i|\le4\varepsilon/U\le4n\varepsilon=1/(8n)$ and
+$|x_i|\ge7/(8n)$ for every $i$. Let $\sigma_i$ be the sign of $x_i$. As the formula is unsatisfiable, $\sigma$ falsifies some
+clause $C$, so the signs of $x$ agree with $c^C$ on the three variables of $C$ and $\langle x,c^C\rangle\ge 21/(8n)$. The
+inequality for the base site $nc^C$ reads $2n\langle x,c^C\rangle\le A+4-1/n+\varepsilon$, and $A\le M\le U$, so
+$21/4\le4+u+\varepsilon<5$, a contradiction. Since the maximum is attained, $\Phi^*<\tau-\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fptas}]
+Suppose an algorithm returns, for every instance and every $\delta\in(0,1)$, a value in $[(1-\delta)\Phi^*,\Phi^*]$ in
+time polynomial in the input size and $1/\delta$. Apply it to the instance of Theorem~\ref{thm:main} with
+$\delta=\varepsilon/(2\tau)=1/(64n(3n^3+1))$, where $\varepsilon=1/(32n^2)$ as in Proposition~\ref{prop:gap}; thus $1/\delta$ is a polynomial in $n$. On a satisfiable formula the returned value
+is at least $(1-\delta)\tau=\tau-\varepsilon/2$; on an unsatisfiable one it is less than $\tau-\varepsilon$ by
+Proposition~\ref{prop:gap}. This decides 3-SAT in polynomial time.
+\end{proof}
+
+\begin{remark}
+For general rational sites the certificate in the proof of Theorem~\ref{thm:main} is a rational point. The
+certificate given in \cite[Theorems~4.1 and~4.3]{LXX} for the weighted problem has coordinates in a real algebraic extension of
+$\mathbb{Q}$ of degree at most two. With unequal weights the set where one weighted squared distance is at most another is bounded by a
+sphere rather than a hyperplane, so the cells on which the objective is a single weighted distance are no longer
+polytopes.
+\end{remark}
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo}
+and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents
+record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and
+audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math
+Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 one Codex agent (OpenAI, model gpt-6.2-astra) proposed the reduction from 3-SAT, the lifting by three
+extra coordinates, the gap of Proposition~\ref{prop:gap} and the rational certificate for membership in NP, and wrote
+proofs of them. Four Claude agents (Anthropic), working in Claude Code, then checked the work: each read the proofs
+independently of the others and checked the statements cited from~\cite{LXX}, and one wrote the paper. The question is
+the one left open by Li, Xia and Xu~\cite[Section~6]{LXX}, first answered in~\cite{TRI}; the proof of membership in NP adapts their Voronoi argument~\cite[Section~5]{LXX}, and the
+hardness rests on the NP-completeness of 3-SAT~\cite{GJ}. No formal proof assistant was used. The author chose the problem, directed the
+work, treated the agents' output as unverified until it had been checked, and is responsible for its content and dissemination.
+
+\section*{Data availability}
+No data or code were generated or analysed in this work.
+
+\section*{Table of symbols}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.2\textwidth}p{0.56\textwidth}p{0.14\textwidth}}
+Symbol & Meaning & First used\\ \hline
+$\mathcal A$, $a_s$, $r$ & the set of sites, a site, the number of sites & Section 1\\
+$\Phi^*(P,\mathcal A)$ & $\max_{x\in P}\min_s\|x-a_s\|_2^2$, the dispersion value & Section 1\\
+$B_1^d$ & the unit $\ell_1$-ball $\{x\in\R^d:\|x\|_1\le1\}$ & Section 1\\
+$\omega_s$ & the weights of the weighted problem of~\cite{LXX} & Section 1\\
+$\tau$ & the threshold of the decision problem; $3n^2+1/n$ in the reduction & Section 1\\
+$n$, $m$ & the numbers of variables and clauses of the formula & Theorem~\ref{thm:main}\\
+$\sigma$ & an assignment, a vector in $\{\pm1\}^n$ & Section 2\\
+$c^C$ & the vector in $\{-1,0,1\}^n$ of the falsifying signs of a clause $C$ & Section 2\\
+$A$, $M$ & $\|x\|_2^2$ and $\|x\|_\infty$ for $x\in\R^n$ & Section 2\\
+$e_i$, $\eta$ & the $i$th standard basis vector; a sign $\pm1$ & Lemma~\ref{lem:base}\\
+$j$ & the number of variables of $C$ on which $\sigma$ differs from $c^C$ & Lemma~\ref{lem:clause}\\
+$H(h)$ & cyclic permutations of $h\in\R^3$ followed by sign changes & Section 3\\
+$h_{\mathrm o}$, $h_{\mathrm v}$, $h_{\mathrm c}$ & the vectors attached to the origin, coordinate and clause sites & Section 3\\
+$b$, $\theta_b$, $h_b$ & a base site, its base threshold and its attached vector & Section 3\\
+$w$ & the last three coordinates of a point of $B_1^{n+3}$ & Lemma~\ref{lem:lift}\\
+$\varepsilon$, $U$, $u$ & $\varepsilon=1/(32n^2)$, $U=1/n+u$, $u=\varepsilon/(2n-1)$ & Section 4\\
+$\delta$ & the relative accuracy of an approximation scheme & Corollary~\ref{cor:fptas}\\
+$Q$, $v$ & the polytope on which the objective is one squared distance; its optimal vertex & Section 3
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+
+\bibitem{GJ}
+M.~R. Garey and D.~S. Johnson, \emph{Computers and Intractability: A Guide to the Theory of NP-Completeness},
+W.~H. Freeman, San Francisco, 1979.
+
+\bibitem{HLTW}
+S.~Haines, J.~Loeppky, P.~Tseng and X.~Wang, Convex relaxations of the weighted maxmin dispersion problem, \emph{SIAM J.
+Optim.} \textbf{23} (2013), 2264--2294, \href{https://doi.org/10.1137/120888880}{doi:10.1137/120888880}.
+
+\bibitem{LXX}
+L.~Li, Y.~Xia and Z.~Xu, \emph{Maximin dispersion over simple polyhedral domains: strong NP-completeness and exact
+algorithms}, arXiv:2611.22578, 2026.
+
+\bibitem{TRI}
+the-omega-institute/trureturing, public research log, issue~\#32055, comment of 20 November 2026,
+\url{https://github.com/the-omega-institute/trureturing/issues/32055#issuecomment-7029683019}.
+
+\bibitem{WX}
+S.~Wang and Y.~Xia, On the ball-constrained weighted maximin dispersion problem, \emph{SIAM J. Optim.} \textbf{26}
+(2016), 1565--1588, \href{https://doi.org/10.1137/15M1047167}{doi:10.1137/15M1047167}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\end{document}
